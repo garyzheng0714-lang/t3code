@@ -12,9 +12,11 @@ const INERT = [
   /^LICENSE$/,
 ];
 
-// Shared test setup and vendored mobile dependencies affect every package.
+// Shared test setup, root Vite config helpers, and vendored mobile dependencies affect every package.
 const RUNS_EVERYTHING = [
-  /^packages\/shared\/src\/(HostProcess|testing\/(longTempDir|providerEnv|gitEnv|gitRepositoryEnv))\.ts$/,
+  /^packages\/shared\/src\/(HostProcess|testing\/(longTempDir|providerEnv|gitEnv|gitRepositoryEnv|i18n))\.ts$/,
+  /^infra\/task-cache\/src\/remoteCache\.ts$/,
+  /^scripts\/lib\/(cached-tests|cli-test-files)\.ts$/,
   /^apps\/mobile\/deps\//,
 ];
 
@@ -22,6 +24,8 @@ const RUNS_EVERYTHING = [
 const EXTRA_OWNERS = [
   // Vite configs and tsconfigs of these apps import scripts/lib directly.
   [/^scripts\/lib\//, ["@t3tools/desktop", "@t3tools/mobile", "@t3tools/web", "t3"]],
+  // Test Server shards execute `vp run test:cached`, which runs scripts/test-cached.ts.
+  [/^scripts\/test-cached\.ts$/, ["t3"]],
   // scripts/build-desktop-artifact.ts reads the GNOME extension manifest.
   [/^apps\/desktop\/gnome-extension\//, ["@t3tools/scripts"]],
   [/^native\/browser-secret\//, ["@t3tools/desktop"]],
